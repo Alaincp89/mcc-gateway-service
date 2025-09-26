@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcc-gateway-service
+  namespace: stech
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mcc-gateway-service
+  template:
+    metadata:
+      labels:
+        app: mcc-gateway-service
+    spec:
+      containers:
+        - name: mcc-gateway-service
+          image: ingalain/mcc-gateway:1.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: CUSTOMER_SERVICE_URL
+              value: http://mcc-customer-service
+            - name: ACCOUNT_SERVICE_URL
+              value: http://mcc-account-service
+            - name: CREDIT_DISBURSEMENT_SERVICE_URL
+              value: http://mcc-credit-disbursement-service
+            - name: URL_SECURITY_SERVICE_OAUTH
+              value: http://mcc-security-service/oauth2/jwks
